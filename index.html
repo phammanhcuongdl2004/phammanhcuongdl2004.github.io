@@ -68,7 +68,8 @@ p,li{text-wrap:pretty}
 .star p{margin-top:12px}.star .big{font-size:22px;font-weight:600}.star b{margin-right:.12em;font-size:clamp(52px,7vw,92px);font-weight:900;letter-spacing:-.055em;line-height:1}
 .star .pill{margin-top:20px}
 .deep{background:var(--deep);color:#fff;--hi:var(--sky)}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin-bottom:38px;border-top:2px solid #ffffff80}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin-bottom:38px;position:relative;border-top:2px solid transparent}
+.steps::before{content:"";position:absolute;top:-2px;left:0;right:0;height:2px;background:#ffffff80}
 .steps li{position:relative;padding:20px 18px 0 0}
 .steps li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:#fff}
 .steps b{display:block;font-size:20px;letter-spacing:-.02em}
@@ -155,7 +156,7 @@ button.pill{background:none;color:inherit;font:inherit;font-weight:600;cursor:po
  .open,.head,.study,.star,.about .in,.cards,.more,.call{grid-template-columns:minmax(0,1fr)}
  .open{margin-top:22px;gap:0}
  .nums,.post,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
- .steps{border:0;gap:26px 0}.steps li{border-top:2px solid #ffffff80}
+ .steps{border:0;gap:26px 0}.steps::before{content:none}.steps li{border-top:2px solid #ffffff80}
  .clip,.three{display:flex;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
  .clip a{flex:0 0 44%;scroll-snap-align:start}.three a{flex:0 0 74%;scroll-snap-align:start}
  .parts{grid-template-columns:minmax(0,1fr)}
@@ -188,7 +189,30 @@ nav a,.end a.mail,.cards div>a{transition:opacity 150ms ease}
 .pill:active{transform:scale(.97)}
 .grid a:active img{transform:scale(.98);opacity:.85}
 nav a:active,.end a.mail:active{opacity:.6}
+/* Chuyển động: mở đầu chạy một lần khi mở trang, câu nói chạy một lần khi cuộn tới */
+@keyframes vao{from{opacity:0;translate:0 18px}}
+@keyframes hien{from{opacity:0}}
+@media screen{
+ h1,.hero .tag,.say,.stage{animation:vao 600ms var(--ease-out) backwards}
+ .hero .tag{animation-delay:80ms}.say{animation-delay:160ms}.stage{animation-delay:240ms}
+ .quote span{transform-origin:0 100%;transition:opacity 600ms var(--ease-out),transform 600ms var(--ease-out)}
+ .quote .s2{transition-delay:80ms}.quote .s3{transition-delay:160ms}
+ .quote .cho span{opacity:0;transform:translateY(18px) scale(.95)}
+ /* Bốn bước và chặng đường: chỉ chấm và đường nối chuyển động, chữ luôn hiện */
+ .steps li,.path li{--d:0ms}
+ .steps li:nth-child(2),.path li:nth-child(2){--d:180ms}
+ .steps li:nth-child(3),.path li:nth-child(3){--d:360ms}
+ .steps li:nth-child(4),.path li:nth-child(4){--d:540ms}
+ .steps li::before,.path li::before{transition:opacity 300ms var(--ease-out) var(--d),transform 300ms var(--ease-out) var(--d)}
+ .path li::after{transform-origin:50% 0;transition:opacity 400ms var(--ease-out) var(--d),transform 400ms var(--ease-out) var(--d)}
+ .steps::before{transform-origin:0 50%;transition:opacity 800ms var(--ease-out),transform 800ms var(--ease-out)}
+ .steps.cho li::before,.path .cho li::before{opacity:0;transform:scale(.5)}
+ .path .cho li::after{opacity:0;transform:scaleY(0)}
+ .steps.cho::before{opacity:0;transform:scaleX(0)}
+}
 @media(prefers-reduced-motion:reduce){
+ h1,.hero .tag,.say,.stage{animation-name:hien}
+ .quote .cho span,.steps.cho li::before,.path .cho li::before,.path .cho li::after,.steps.cho::before{transform:none}
  html{scroll-behavior:auto}
  .pill:active,.grid a:hover img,.grid a:active img{transform:none}
  .pill:active{opacity:.8}
@@ -350,10 +374,10 @@ nav a:active,.end a.mail:active{opacity:.6}
  </div>
  <div class="path"><h3>Chặng đường</h3>
   <ol>
-   <li><span>01/2026 – 04/2026</span><b>B Design and Tattoo</b><p>Quản lý truyền thông</p></li>
-   <li><span>09/2025 – 01/2026</span><b>Lee&amp;Tee Bình Thạnh</b><p>Quản lý cửa hàng: vận hành hằng ngày, trưng bày, chăm sóc khách hàng, kiểm soát hàng hóa và báo cáo số liệu định kỳ</p></li>
-   <li><span>05/2025 – 09/2025</span><b>BBRACING</b><p>Thực tập sinh Marketing</p></li>
    <li><span>2022 – 2026</span><b>Đại học Văn Lang</b><p>Cử nhân Digital Marketing</p></li>
+   <li><span>05/2025 – 09/2025</span><b>BBRACING</b><p>Thực tập sinh Marketing</p></li>
+   <li><span>09/2025 – 01/2026</span><b>Lee&amp;Tee Bình Thạnh</b><p>Quản lý cửa hàng: vận hành hằng ngày, trưng bày, chăm sóc khách hàng, kiểm soát hàng hóa và báo cáo số liệu định kỳ</p></li>
+   <li><span>01/2026 – 04/2026</span><b>B Design and Tattoo</b><p>Quản lý truyền thông</p></li>
   </ol>
  </div>
 </div></section>
@@ -371,6 +395,15 @@ nav a:active,.end a.mail:active{opacity:.6}
  <div class="foot"><b>Phạm Mạnh Cường</b><nav aria-label="Cuối trang"><a href="#du-an">Dự án</a><a href="#hoc-thuat">Đồ án</a><a href="#ky-nang">Kỹ năng</a><a href="#gioi-thieu">Giới thiệu</a><a href="#top">Về đầu trang ↑</a></nav></div>
 </div></footer>
 <script>
+/* Chỉ ẩn phần còn nằm dưới màn hình, nên không có JavaScript thì mọi thứ vẫn hiện */
+if('IntersectionObserver' in window){
+ const o=new IntersectionObserver(ds=>ds.forEach(e=>{
+  if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.remove('cho');o.unobserve(e.target)}
+ }),{threshold:.35,rootMargin:'0px 0px -10% 0px'});
+ document.querySelectorAll('.quote p,.steps,.path ol').forEach(n=>{
+  if(n.getBoundingClientRect().top>=innerHeight){n.classList.add('cho');o.observe(n)}
+ })
+}
 document.getElementById('chep').addEventListener('click',async e=>{
  const n=e.currentTarget,c=n.textContent;
  try{await navigator.clipboard.writeText('phammanhcuong.dl.2004@gmail.com');n.textContent='Đã sao chép'}catch{n.textContent='Chưa chép được'}
